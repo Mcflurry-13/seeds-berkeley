@@ -113,6 +113,8 @@ function soilGeometry(source){
  return geometry;
 }
 function photoCloud(source,id,recordMonth){
+ // A card owns its species. The slider changes only the observation date.
+ const cardPlan=recordMonth==null?null:planting(id,recordMonth);
  const {pts,dust}=soilGeometry(source);
  let layer,plantsKey='',lastProgress=-1;
  let key='',cursor=0,rgba,terrainDepth,flora=[],month=-1;
@@ -120,13 +122,14 @@ function photoCloud(source,id,recordMonth){
   const m=Math.min(11,Math.floor(value));
   const phase=Math.floor(value*8)/8;
   // A return scan observes the previous planting, even when the record is new.
-  const elapsedMonths=(m-planting(id,m).month+12)%12;
+  const plan=cardPlan??planting(id,m);
+  const elapsedMonths=(m-plan.month+12)%12;
   const stage=elapsedMonths?elapsedMonths*2.65:age?1.2:0;
-  const woodland=planting(id,recordMonth??m).plant==='Woodland strawberry';
-  const wild=!woodland&&planting(id,m).form==='02';
-  const growth=woodland||wild?1:m===11?1:Math.min(1,stage/({ '02':3.4,'03':5.2,'04':4.4 }[planting(id,m).form]));
+  const woodland=plan.plant==='Woodland strawberry';
+  const wild=!woodland&&plan.form==='02';
+  const growth=woodland||wild?1:m===11?1:Math.min(1,stage/({ '02':3.4,'03':5.2,'04':4.4 }[plan.form]));
   const state=[w,h,yaw,pitch,zoom,phase,stage].join();
-  if(month!==m||(!flora.length&&growth>0)){month=m;flora=woodland||wild?woodlandPatch(m,wild):growth?fieldFlora(id,m):[];}
+  if(month!==m||(!flora.length&&growth>0)){month=m;flora=woodland||wild?woodlandPatch(m,wild):growth?fieldFlora(plan,m):[];}
   if(state!==key){key=state;cursor=0;rgba=ctx.createImageData(w,h);terrainDepth=new Float32Array(w*h);}
   const buf=rgba.data,ang=yaw,tilt=pitch;
   const ca=Math.cos(ang),sa=Math.sin(ang),ct=Math.cos(tilt),st=Math.sin(tilt);

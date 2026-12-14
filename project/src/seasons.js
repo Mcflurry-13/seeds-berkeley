@@ -29,8 +29,8 @@ function canSow(id){return plantingPlan[activeMonth].site===siteKey(id);}
 let revisit=false;
 let seasonValue=3;
 // Illustrative species, anchored in the same coordinates as the photo samples.
-function fieldFlora(site,month){
- const {form:id,tint,plant}=planting(site,month);
+function fieldFlora(plan,month){
+ const {form:id,tint,plant}=plan;
  const petals=tint.slice(1).match(/../g).map(n=>parseInt(n,16));
  const december=month===11;
  let seed=Number(id)*193+plant.length*37;

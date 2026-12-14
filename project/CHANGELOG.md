@@ -1,3 +1,7 @@
+## v0.49 · Territory
+S09、S10 根据卡片保存的地块和月份锁定植物，季节轴只改变同种植物的模拟状态。售种机仍按月轮换。
+The saved plot and month determine the species on both faces. Scrubbing the year changes its seasonal appearance. The machine still rotates seeds monthly.
+
 ## v0.48 · Safari 与主屏幕 / Safari and Home Screen
 翻卡中点切换可见面，手机底栏与滚动内容分离。手机与演示版各有独立主屏入口。
 Card faces swap at the midpoint. Mobile tabs sit outside scrolling content. Mobile and presentation have separate Home Screen launches.

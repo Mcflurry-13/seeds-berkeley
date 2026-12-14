@@ -795,6 +795,8 @@ function soilGeometry(source){
  return geometry;
 }
 function photoCloud(source,id,recordMonth){
+ // A card owns its species. The slider changes only the observation date.
+ const cardPlan=recordMonth==null?null:planting(id,recordMonth);
  const {pts,dust}=soilGeometry(source);
  let layer,plantsKey='',lastProgress=-1;
  let key='',cursor=0,rgba,terrainDepth,flora=[],month=-1;
@@ -802,13 +804,14 @@ function photoCloud(source,id,recordMonth){
   const m=Math.min(11,Math.floor(value));
   const phase=Math.floor(value*8)/8;
   // A return scan observes the previous planting, even when the record is new.
-  const elapsedMonths=(m-planting(id,m).month+12)%12;
+  const plan=cardPlan??planting(id,m);
+  const elapsedMonths=(m-plan.month+12)%12;
   const stage=elapsedMonths?elapsedMonths*2.65:age?1.2:0;
-  const woodland=planting(id,recordMonth??m).plant==='Woodland strawberry';
-  const wild=!woodland&&planting(id,m).form==='02';
-  const growth=woodland||wild?1:m===11?1:Math.min(1,stage/({ '02':3.4,'03':5.2,'04':4.4 }[planting(id,m).form]));
+  const woodland=plan.plant==='Woodland strawberry';
+  const wild=!woodland&&plan.form==='02';
+  const growth=woodland||wild?1:m===11?1:Math.min(1,stage/({ '02':3.4,'03':5.2,'04':4.4 }[plan.form]));
   const state=[w,h,yaw,pitch,zoom,phase,stage].join();
-  if(month!==m||(!flora.length&&growth>0)){month=m;flora=woodland||wild?woodlandPatch(m,wild):growth?fieldFlora(id,m):[];}
+  if(month!==m||(!flora.length&&growth>0)){month=m;flora=woodland||wild?woodlandPatch(m,wild):growth?fieldFlora(plan,m):[];}
   if(state!==key){key=state;cursor=0;rgba=ctx.createImageData(w,h);terrainDepth=new Float32Array(w*h);}
   const buf=rgba.data,ang=yaw,tilt=pitch;
   const ca=Math.cos(ang),sa=Math.sin(ang),ct=Math.cos(tilt),st=Math.sin(tilt);
@@ -1073,8 +1076,8 @@ function canSow(id){return plantingPlan[activeMonth].site===siteKey(id);}
 let revisit=false;
 let seasonValue=3;
 // Illustrative species, anchored in the same coordinates as the photo samples.
-function fieldFlora(site,month){
- const {form:id,tint,plant}=planting(site,month);
+function fieldFlora(plan,month){
+ const {form:id,tint,plant}=plan;
  const petals=tint.slice(1).match(/../g).map(n=>parseInt(n,16));
  const december=month===11;
  let seed=Number(id)*193+plant.length*37;
@@ -2182,13 +2185,13 @@ function mountTerritory(back=false){
  const land=front.querySelector('.memory-land'),annual=rear.querySelector('.season-land');
  for(const n of [land,annual]){
   n.dataset.plot=id;n.groundSource=record?groundForRecord(record):null;
-  n.dataset.month=record?.month??seasonValue;
+  n.dataset.month=record?.month??activeMonth;
  }
  land.dataset.age=record&&!record.sample?0:land.dataset.month;
  annual.onSeason=showScanCredit;
  mountTerrain(land,'S09');
  setupSeason(annual,wrapper.querySelector('.card-season-controls'),record);
- if(strawberry)wrapper.querySelector('.season-rail input').setAttribute('aria-label','Woodland strawberry seasons');
+ wrapper.querySelector('.season-rail input').setAttribute('aria-label',info.plant+' seasons');
  function face(){
   front.inert=territoryBack;rear.inert=!territoryBack;
   front.setAttribute('aria-hidden',territoryBack);rear.setAttribute('aria-hidden',!territoryBack);

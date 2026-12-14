@@ -64,13 +64,13 @@ function mountTerritory(back=false){
  const land=front.querySelector('.memory-land'),annual=rear.querySelector('.season-land');
  for(const n of [land,annual]){
   n.dataset.plot=id;n.groundSource=record?groundForRecord(record):null;
-  n.dataset.month=record?.month??seasonValue;
+  n.dataset.month=record?.month??activeMonth;
  }
  land.dataset.age=record&&!record.sample?0:land.dataset.month;
  annual.onSeason=showScanCredit;
  mountTerrain(land,'S09');
  setupSeason(annual,wrapper.querySelector('.card-season-controls'),record);
- if(strawberry)wrapper.querySelector('.season-rail input').setAttribute('aria-label','Woodland strawberry seasons');
+ wrapper.querySelector('.season-rail input').setAttribute('aria-label',info.plant+' seasons');
  function face(){
   front.inert=territoryBack;rear.inert=!territoryBack;
   front.setAttribute('aria-hidden',territoryBack);rear.setAttribute('aria-hidden',!territoryBack);
