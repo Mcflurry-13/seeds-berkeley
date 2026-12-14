@@ -31,7 +31,10 @@ function territoryItems(){return territoryScope==null?territoryBase():collection
 const monthCounts=[1,2,3,1,3,2,3,1,2,3,1,3];
 function collectionItems(){const base=territoryBase(),out=base.slice(),ids=['A-02','A-03','A-04'];for(let m=0;m<12;m++){const mine=base.filter(x=>x.month===m),used=new Set(mine.map(x=>x.id)),free=ids.filter(id=>!used.has(id));for(let k=0;mine.length+k<monthCounts[m]&&k<free.length;k++){const id=free[(k+m)%free.length];out.push({id,date:new Date(2026,m,[4,11,19,26][(k+m)%4],[10,15,13,9][(k+2*m)%4],[40,5,25,50][(k+m)%4]).toISOString(),month:m,year:2026,sample:true,filler:true});}}return out;}
 
-function openTerritory(record=null,month=seasonValue,fromCollection=false){territoryScope=fromCollection&&record?record.month:null;territoryIndex=Math.max(0,territoryItems().indexOf(record));territoryContext={record,month,fromCollection};territoryBack=false;seasonValue=month;go('S09');}
+function openTerritory(record=null,month=seasonValue,fromCollection=false){territoryScope=fromCollection&&record?record.month:null;
+ // Collection rebuilds sample objects, so match the saved scan by value.
+ territoryIndex=Math.max(0,territoryItems().findIndex(item=>item.id===record?.id&&item.date===record.date&&item.month===record.month));
+ territoryContext={record,month,fromCollection};territoryBack=false;seasonValue=month;go('S09');}
 function mountTerritory(back=false){
  const phone=document.querySelector('#phone');phone.querySelectorAll('.scene').forEach(n=>n.dispose?.());phone.querySelector('.scene')?.remove();phone.querySelector('.sheet')?.remove();phone.querySelector('.app-title').remove();
  if(!territoryContext)territoryScope=null;

@@ -1,3 +1,7 @@
+## v0.50 · Collection & mobile spacing
+从收藏进入卡片时按地块、月份和扫描日期定位，修复示例卡片重复。手机地图自适应安全区，卡片和分页点增加留白。
+Match Collection scans by plot, month and timestamp to avoid duplicate carousel cards. Fit the mobile map to the safe area and space out the cards and page dots.
+
 ## v0.49 · Territory
 S09、S10 根据卡片保存的地块和月份锁定植物，季节轴只改变同种植物的模拟状态。售种机仍按月轮换。
 The saved plot and month determine the species on both faces. Scrubbing the year changes its seasonal appearance. The machine still rotates seeds monthly.

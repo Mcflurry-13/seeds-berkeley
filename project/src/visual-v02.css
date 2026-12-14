@@ -653,6 +653,13 @@ html.mobile,html.mobile body{height:100%;width:100%;overflow:hidden;background:#
 .mobile #phone .close-direction{top:calc(18px + env(safe-area-inset-top))}
 .mobile body main #stage{padding-inline:env(safe-area-inset-left) env(safe-area-inset-right)}
 .mobile #phone .dial-stage{height:clamp(370px,calc(100dvh - 205px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),650px)}
-.mobile #phone .territory-card{height:clamp(470px,calc(100dvh - 190px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),615px)}
+.mobile #phone .territory-card{height:clamp(470px,calc(100dvh - 210px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),615px)}
 .mobile #phone .territory-reverse .season-land{height:clamp(202px,calc(100dvh - 440px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),330px)!important}
 .mobile #phone .territory-front .memory-land{height:clamp(212px,calc(100dvh - 430px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),300px)!important}
+
+/* Fit the map inside the safe area, leaving space above the tab buttons. */
+.mobile #phone:is([data-screen="S01"],[data-screen="S02"]) .mobile-scroll .campus-map{
+ flex:1 1 0;min-height:370px;height:auto!important;margin-bottom:16px
+}
+.mobile #phone .territory-experience{padding:12px 0 6px}
+.mobile #phone .territory-paging{margin-top:25px}
