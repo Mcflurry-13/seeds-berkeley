@@ -1,3 +1,7 @@
+## v0.51 · Field routes
+回访先导航再扫描，另可进入本月领种流程。手机顶部颜色跟随页面。
+Revisits start with directions. Monthly seed pickup is accessible from every field. Mobile chrome follows screen colors.
+
 ## v0.50 · Collection & mobile spacing
 从收藏进入卡片时按地块、月份和扫描日期定位，修复示例卡片重复。手机地图自适应安全区，卡片和分页点增加留白。
 Match Collection scans by plot, month and timestamp to avoid duplicate carousel cards. Fit the mobile map to the safe area and space out the cards and page dots.

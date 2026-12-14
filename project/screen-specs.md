@@ -15,7 +15,7 @@ Generated from screens.json. Edit screens.json, not this file.
 ### S02 / 推荐地块 / R02
 
 - **entry**: 从地图点击已批准且可参与的地块
-- **hierarchy**: 地图放大至 3.3，左侧卡片显示本地块最近一次播种主题。仅本月指定地块可领种，其他地块直接进入 S05。
+- **hierarchy**: 地图放大至 3.3，左侧卡片显示本地块最近一次播种主题。仅本月指定地块可领种，其他地块先导航至原地块，确认到达后扫描；另可选择本月播种地领种。
 - **cta**: 领种或回访扫描
 - **exception**: 名额冲突保留活动上下文，推荐另一个可用地块；不过度选择
 - **next**: S03
@@ -30,7 +30,7 @@ Generated from screens.json. Edit screens.json, not this file.
 
 ### S04 / 步行导航 / R04
 
-- **entry**: 领取确认后，目标地块固定
+- **entry**: 领取确认后，或选择回访地块后，目标地块固定
 - **hierarchy**: 方向层采用“查找”式布局：左上 FINDING 与地块名、右上关闭、中央圆环与随方位点轻摆的大箭头、左下大字方向读数与 Demo direction 标注、底部到达按钮。点击地图浮标打开大箭头方向层；可关闭回地图或确认到达后开始扫描。箭头为固定方向示意，无实时定位、距离或朝向传感器。 （v0.12）路径为圆头虚线的平滑曲线，从起点逐段显现，之后一个光点沿路径循环移动示意方向。路径是示意，不是真实路线。 （v0.12.1）去掉沿路径移动的光点；虚线逐段显现、停留、淡出，循环。 （v0.13）路线起点移到左下，绕开步骤气泡和地块标记；地块名不换行。 （v0.15）进入时不显示路线：只有放大、带脉冲与 “Tap for the route” 提示的目的地标记。点标记后步骤浮窗自上而下展开、虚线路线同时绘制，随后浮窗下方出现 “Go to this spot”，点它进入方向指引层；“I’m here · Start scanning” 只在方向层。页面底部黑色按钮已删除。 （v0.20）地块标记右移（约在画面 3/4 处）；“Go to this spot” 移到右下角、地图按钮上方，不再压住路线起点。 （v0.21）浮窗压缩（高约 147px），“Go to this spot” 放回浮窗正下方，路线起点在其下方不被遮挡；取代 v0.20 的右下角位置。 （v0.24）进入时地块名和 “Tap for the route” 改到标记左侧，不再被右边缘裁掉；路线显示后隐藏地块名（浮窗里已有）。
 - **cta**: 我已到达，开始扫描
 - **exception**: GPS 拒绝/漂移：地标图、文字路线和实体地块编号；可求助，不凭 GPS 自动认定到达
@@ -121,8 +121,8 @@ Generated from screens.json. Edit screens.json, not this file.
 ### S02 / Recommended plot / R02
 
 - **entry**: Select an approved, available plot from the map
-- **hierarchy**: Zoom to 3.3. The card shows the latest planting for this site. Only the assigned field offers seeds. Other fields go directly to S05.
-- **cta**: Collect seeds or scan this field
+- **hierarchy**: Zoom to 3.3. The card shows the latest planting for this site. Only the assigned field offers seeds. Other fields offer directions before scanning and a separate shortcut to the monthly seed pickup.
+- **cta**: Collect seeds or get directions
 - **exception**: On conflict, preserve event context and recommend another available plot; keep choice simple
 - **next**: S03
 
@@ -136,7 +136,7 @@ Generated from screens.json. Edit screens.json, not this file.
 
 ### S04 / Walking navigation / R04
 
-- **entry**: After collection confirmation; target plot fixed
+- **entry**: After pickup or selecting a revisit destination
 - **hierarchy**: Finder-style layout: FINDING label and plot name top-left, close top-right, centred ring with a gently swaying arrow and bearing dot, large direction readout bottom-left with a Demo direction note, arrival action at the bottom. Tap marker for a large-arrow overlay; close to return or start scanning on arrival. Fixed illustrative bearing; no live location, distance or heading sensor. (v0.12) The route is a smooth curve of round-capped dashes that draws itself from the start, then a light dot travels along it on a loop to show direction. The route is illustrative, not a real path. (v0.12.1) The travelling dot is removed; the dashes draw on, hold, fade out and repeat. (v0.13) The route starts lower left and stays clear of the steps bubble and the pin; the place name does not wrap. (v0.15) No route on entry: only the enlarged, pulsing destination marker with a “Tap for the route” hint. Tapping it unfolds the step panel top-down while the dashed route draws, then “Go to this spot” appears under the panel and opens the direction layer; “I’m here · Start scanning” lives only there. The black button at the page bottom is removed. (v0.20) The plot marker moves right (about three quarters across); “Go to this spot” moves to the bottom right above the map controls, clear of the route start. (v0.21) The panel is tighter (about 147px tall) and “Go to this spot” is back directly under it, with the route start clear below; replaces the v0.20 bottom-right position. (v0.24) On entry the plot name and “Tap for the route” sit to the left of the marker, no longer clipped at the right edge; once the route shows, the plot name is hidden (the panel already names it).
 - **cta**: I’m at the plot · Start scanning
 - **exception**: If GPS is denied/inaccurate, use landmark images, written directions and physical plot ID; offer help, not automatic arrival claims

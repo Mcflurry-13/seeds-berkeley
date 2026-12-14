@@ -31,7 +31,7 @@ print('Built index.html and screen-specs.md:',len(screens),'screens')
 mobile=html.replace('<html lang="zh-CN">','<html lang="en" class="mobile">').replace('initial-scale=1','initial-scale=1,viewport-fit=cover')
 mobile=mobile.replace(css,css.replace('#phone>',':is(#phone,.mobile-scroll)>'))
 mobile=mobile[:mobile.index('<title>')]+'<title>Seeds · Berkeley</title>'+mobile[mobile.index('</title>')+8:]
-appmeta='<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Seeds"><meta name="theme-color" content="#1d3127"><link rel="apple-touch-icon" href="assets/seeds-180.png">'
+appmeta='<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Seeds"><meta name="theme-color" content="#ffffff"><link rel="apple-touch-icon" href="assets/seeds-180.png">'
 (ROOT/'mobile.html').write_text(mobile.replace('</head>',appmeta+'<link rel="manifest" href="assets/mobile.webmanifest"></head>'))
 
 # Presentation shares the live prototype but omits the review panels and documents.

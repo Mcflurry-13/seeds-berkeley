@@ -24,7 +24,7 @@ function mountMachineCanvas(host){
  c.onpointerdown=e=>{last=e.clientX;c.setPointerCapture(e.pointerId);};c.onpointermove=e=>{if(last===null)return;yaw+=(e.clientX-last)*.008;last=e.clientX;draw();};c.onpointerup=c.onpointercancel=()=>last=null;c.onkeydown=e=>{if(['ArrowLeft','ArrowRight','Home'].includes(e.key)){e.preventDefault();yaw=e.key==='Home'?-.26:yaw+(e.key==='ArrowLeft'?-.1:.1);draw();}};
  host.claim=async()=>{if(machineClaimed||podReady){machineClaimed=true;status.label='Seed pod collected';go('S04');return;}const button=document.querySelector('#continue');button.disabled=true;status.label='Opening the machine…';started=performance.now();const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
  function tick(now){if(!host.isConnected)return;phase=reduced?2:Math.min(2,(now-started)/950);status.label=phase<1?'Opening the machine…':phase<2?'Your seed pod is dropping…':'Collect your seed pod';draw();if(phase<2)raf=requestAnimationFrame(tick);else{podReady=true;button.disabled=false;button.textContent='Collected · Show directions ↗';}}
- raf=requestAnimationFrame(tick);};const ro=new ResizeObserver(draw);ro.observe(host);host.dispose=()=>{cancelAnimationFrame(raf);ro.disconnect();};if(machineClaimed){phase=2;status.label='Seed pod collected';document.querySelector('#continue').textContent='Show directions';}const initial=performance.now();const btn=document.querySelector('#continue');btn.disabled=true;function approach(now){if(!host.isConnected)return;intro=reducedMotion?1:Math.min(1,(now-initial)/1300);status.label=machineClaimed?'Seed pod collected':'Preparing your seeds';draw();c.dataset.approach=intro;if(intro<1)raf=requestAnimationFrame(approach);else if(machineClaimed)btn.disabled=false;else host.claim();}if(machineClaimed)btn.disabled=false;else raf=requestAnimationFrame(approach);
+ raf=requestAnimationFrame(tick);};const ro=new ResizeObserver(draw);ro.observe(host);host.dispose=()=>{cancelAnimationFrame(raf);ro.disconnect();};if(machineClaimed){phase=2;status.label='Seed pod collected';document.querySelector('#continue').textContent='Show directions';}const initial=performance.now();const btn=document.querySelector('#continue');btn.disabled=true;function approach(now){if(!host.isConnected)return;intro=reducedMotion?1:Math.min(1,(now-initial)/1300);status.label=machineClaimed?'Seed pod collected':'Preparing your seeds';draw();c.dataset.approach=intro;if(intro<1)raf=requestAnimationFrame(approach);else if(machineClaimed)btn.disabled=false;else showReader(host,status,btn,reducedMotion);}if(machineClaimed)btn.disabled=false;else raf=requestAnimationFrame(approach);
 }
 
 // v0.19 · The studio's own machine (Option B v54d export) drawn with WebGL. Falls back to the authored canvas model above.
@@ -108,17 +108,19 @@ function mountMachine(host){
   raf=requestAnimationFrame(tick);
  };
  const ro=new ResizeObserver(draw);ro.observe(host);
- host.dispose=()=>{cancelAnimationFrame(raf);ro.disconnect();tile?.dispose();if(clipUrl)URL.revokeObjectURL(clipUrl);sheet?.remove();sheet=null;gl.getExtension('WEBGL_lose_context')?.loseContext();};
+ host.dispose=()=>{cancelAnimationFrame(raf);ro.disconnect();tile?.dispose();if(clipUrl)URL.revokeObjectURL(clipUrl);host.closest("#phone")?.querySelector(".tap-sheet")?.remove();gl.getExtension('WEBGL_lose_context')?.loseContext();};
  if(machineClaimed){phase=2;present(1);status.label='Seed packet collected';document.querySelector('#continue').textContent='Show directions';}
+ const initial=performance.now(),btn=document.querySelector('#continue');btn.disabled=true;
+ function approach(now){if(!host.isConnected)return;intro=reducedMotion?1:Math.min(1,(now-initial)/1300);status.label=machineClaimed?'Seed pod collected':'The machine is waking up';draw();c.dataset.approach=intro;if(intro<1)raf=requestAnimationFrame(approach);else if(machineClaimed)btn.disabled=false;else{btn.textContent='Waiting for your phone…';setTimeout(()=>showReader(host,status,btn,reducedMotion),reducedMotion?0:2600);}}
+ if(machineClaimed)btn.disabled=false;else raf=requestAnimationFrame(approach);
+}
+
+function showReader(host,status,btn,reducedMotion){
  let sheet=null;
- function showSheet(){if(!host.isConnected||sheet||podReady)return;const phone=host.closest('#phone'),plant=phone.querySelector('.sheet h3,.sheet h2,.sheet strong')?.textContent||'Your seeds';status.label='Hold your phone to the mark';
+ if(!host.isConnected||host.closest("#phone")?.querySelector(".tap-sheet"))return;const phone=host.closest('#phone'),plant=phone.querySelector('.sheet h3,.sheet h2,.sheet strong')?.textContent||'Your seeds';status.label='Hold your phone to the mark';
   sheet=document.createElement('div');sheet.className='tap-sheet';sheet.setAttribute('role','dialog');sheet.setAttribute('aria-label','Hold your phone to the machine to collect your seeds');
   sheet.innerHTML='<button class="tap-glyph" aria-label="Simulate phone tap"><i class="tap-phone"><b></b></i></button><p class="tap-title" role="status">Hold Near Reader</p><button class="tap-card"><span class="tap-plant">'+plantIcon(selectedPlot.name)+'</span><small>'+plotName(selectedPlot.name)+'</small><strong>'+plant+'</strong></button><button class="tap-close" aria-label="Cancel">×</button>';
   phone.append(sheet);
-  const cardBtn=sheet.querySelector('.tap-card');cardBtn.onclick=()=>{if(!sheet||sheet.classList.contains('done'))return;sheet.classList.add('done');cardBtn.disabled=true;sheet.querySelector('.tap-glyph').disabled=true;sheet.querySelector('.tap-title').textContent='Done';setTimeout(()=>{if(!sheet)return;sheet.classList.add('leave');setTimeout(()=>{if(!sheet)return;sheet.remove();sheet=null;btn.disabled=false;host.claim();},reducedMotion?0:350);},reducedMotion?0:750);};
+  const cardBtn=sheet.querySelector('.tap-card');cardBtn.onclick=()=>{if(!sheet||sheet.classList.contains('done'))return;sheet.classList.add('done');cardBtn.disabled=true;sheet.querySelector('.tap-glyph').disabled=true;sheet.querySelector('.tap-title').textContent='Done';setTimeout(()=>{if(!sheet?.isConnected||!host.isConnected)return;sheet.classList.add('leave');setTimeout(()=>{if(!sheet?.isConnected||!host.isConnected)return;sheet.remove();sheet=null;btn.disabled=false;host.claim();},reducedMotion?0:350);},reducedMotion?0:750);};
   sheet.querySelector('.tap-glyph').onclick=()=>cardBtn.click();
   sheet.querySelector('.tap-close').onclick=()=>{sheet.remove();sheet=null;go('S02');};cardBtn.focus({preventScroll:true});}
- const initial=performance.now(),btn=document.querySelector('#continue');btn.disabled=true;
- function approach(now){if(!host.isConnected)return;intro=reducedMotion?1:Math.min(1,(now-initial)/1300);if(!sheet)status.label=machineClaimed?'Seed pod collected':'The machine is waking up';draw();c.dataset.approach=intro;if(intro<1)raf=requestAnimationFrame(approach);else if(machineClaimed)btn.disabled=false;else{btn.textContent='Waiting for your phone…';setTimeout(showSheet,reducedMotion?0:2600);}}
- if(machineClaimed)btn.disabled=false;else raf=requestAnimationFrame(approach);
-}

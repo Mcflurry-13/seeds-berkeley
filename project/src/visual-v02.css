@@ -663,3 +663,16 @@ html.mobile,html.mobile body{height:100%;width:100%;overflow:hidden;background:#
 }
 .mobile #phone .territory-experience{padding:12px 0 6px}
 .mobile #phone .territory-paging{margin-top:25px}
+
+.plot-plant .plot-collect{display:block;width:100%;min-height:40px;margin:5px 0 -6px;padding:0;background:transparent;border:0;box-shadow:none;color:#edf6e8;font:500 12px var(--sys)}
+html.mobile,html.mobile body{background:var(--chrome,#fff)}
+.mobile #phone .app-head{margin-top:0;padding-top:10px}
+.mobile #phone:is([data-screen="S01"],[data-screen="S02"],[data-screen="S03"],[data-screen="S04"]){background:linear-gradient(#fff 18%,#ebeff3)!important}
+.mobile #phone[data-screen="S04"] .walk-spatial{flex:1 1 0;min-height:380px;margin-bottom:16px}
+.mobile #phone[data-screen="S04"] .walk-spatial .walk-terrain{height:100%!important}
+.mobile #phone .direction-panel{padding-top:calc(54px + env(safe-area-inset-top));padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+.mobile #phone:is([data-screen="S03"],[data-screen="S05"],[data-screen="S06"]) .mobile-scroll>.scene{
+ flex:1 1 0;min-height:205px;height:auto!important
+}
+.mobile #phone[data-screen="S03"] .machine-footer{padding:14px 18px;margin:10px 20px 14px!important}
+.mobile #phone[data-screen="S03"] .machine-footer p{margin:6px 0 12px}
