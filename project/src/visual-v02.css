@@ -640,3 +640,19 @@ html.mobile,html.mobile body{height:100%;width:100%;overflow:hidden;background:#
  .mobile #phone .app-title{font-size:26px}
 }
 .mobile #phone .dial-wheel-wrap{mask-image:linear-gradient(to bottom,#000 66%,transparent);-webkit-mask-image:linear-gradient(to bottom,#000 66%,transparent)}
+
+/* Only the active face paints. Keep the other canvas sized for the next redraw. */
+.territory-card,.territory-card.is-flipped,.territory-card>.territory-reverse{transform:none;transform-style:flat;transition:none}
+.territory-card>.territory-face[aria-hidden="true"]{visibility:hidden;opacity:0;pointer-events:none}
+.mobile body #stage #phone:has(>.mobile-scroll){overflow:hidden}
+.mobile #phone .mobile-scroll{flex:1 1 0%;min-height:0;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none;display:flex;flex-direction:column}
+.mobile .mobile-scroll>*{flex-shrink:0}
+.mobile #phone>.appnav{position:static;flex:none;margin:0;padding:8px 10px 10px}
+.mobile #phone>.appnav button{min-height:44px}
+.mobile #phone :is(.tap-sheet,.archive-curtain,.direction-panel){z-index:40}
+.mobile #phone .close-direction{top:calc(18px + env(safe-area-inset-top))}
+.mobile body main #stage{padding-inline:env(safe-area-inset-left) env(safe-area-inset-right)}
+.mobile #phone .dial-stage{height:clamp(370px,calc(100dvh - 205px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),650px)}
+.mobile #phone .territory-card{height:clamp(470px,calc(100dvh - 190px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),615px)}
+.mobile #phone .territory-reverse .season-land{height:clamp(202px,calc(100dvh - 440px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),330px)!important}
+.mobile #phone .territory-front .memory-land{height:clamp(212px,calc(100dvh - 430px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),300px)!important}

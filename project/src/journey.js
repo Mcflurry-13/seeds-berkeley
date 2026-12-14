@@ -54,7 +54,7 @@ function mountTerritory(back=false){
  function buildGhosts(){items.forEach((it,i)=>{if(i===territoryIndex)return;const gi=plotInfo(it.id,it.month),when=it.preview?null:new Date(it.date),el=document.createElement('article');el.className='territory-ghost'+(gi.plant==='Woodland strawberry'?' berry-ghost':'');el.inert=true;el.setAttribute('aria-hidden','true');el.innerHTML='<section class="territory-face territory-front"><header><span>'+plotName(it.id)+'</span><span></span></header><h2>'+gi.plant+'</h2><div class="scene memory-land" data-plot="'+it.id+'"></div><footer><div class="memory-meta"><small>'+(when?'Saved':'Preview')+'</small><strong class="memory-date">'+(when?when.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}):'Not saved yet')+'</strong></div>'+(when?'<div class="memory-meta"><small>Time</small><strong>'+when.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})+'</strong></div>':'')+'<span class="turn-card">'+flipIcon+'</span></footer></section>';stage.append(el);el.style.left=card.offsetLeft+'px';el.style.top=card.offsetTop+'px';el.style.width=card.offsetWidth+'px';el.style.height=card.offsetHeight+'px';el.querySelector(".memory-land").groundSource=groundForRecord(it);el.querySelector(".memory-land").dataset.month=it.month;el.querySelector(".memory-land").dataset.age=it.sample?it.month:0;mountTerrain(el.querySelector('.memory-land'),'S09');ghosts.push({el,i});});}
  function finish(delta){territoryIndex=((territoryIndex+delta)%items.length+items.length)%items.length;const record=items[territoryIndex]||null;territoryContext={record,month:record?.month??seasonValue,fromCollection:true};seasonValue=territoryContext.month;territoryBack=false;render();}
  function spinTo(target){spinning=true;const from=ringAt,t0=performance.now(),dur=stillMotion?0:694;(function tick(now){if(!wrapper.isConnected)return;const q=dur?Math.min(1,Math.max(0,(now-t0)/dur)):1,e=1-Math.pow(1-q,4);ringAt=from+(target-from)*e;place();if(q<1){requestAnimationFrame(tick);return;}spinning=false;const delta=Math.round(target)-territoryIndex;if(delta)finish(delta);})(t0);}
- function step(delta){if(spinning||items.length<2)return;if(territoryBack){territoryBack=false;face();}spinTo(territoryIndex+delta);}
+ function step(delta){if(turning||spinning||items.length<2)return;if(territoryBack){territoryBack=false;face();}spinTo(territoryIndex+delta);}
  wrapper.querySelector('.previous-territory').onclick=()=>step(-1);wrapper.querySelector('.next-territory').onclick=()=>step(1);wrapper.querySelector('.territory-paging span').innerHTML=items.map((_,i)=>'<i'+(i===territoryIndex?' class="on"':'')+'></i>').join('');wrapper.querySelector('.territory-paging').setAttribute('aria-label','Card '+(territoryIndex+1)+' of '+items.length);
  let pull=null;wrapper.addEventListener('pointerdown',e=>{if(items.length<2||spinning||e.target.closest('button,input,canvas,.territory-toolbar,.territory-paging'))return;pull={x:e.clientX,y:e.clientY,ring0:ringAt,last:e.clientX,t:e.timeStamp,vx:0,moved:false,onCard:!!e.target.closest('.territory-card')};});
  wrapper.addEventListener('pointermove',e=>{if(!pull)return;const dx=e.clientX-pull.x,dy=e.clientY-pull.y;if(!pull.moved){if(Math.abs(dx)<8)return;if(Math.abs(dy)>Math.abs(dx)||territoryBack){pull=null;return;}pull.moved=true;try{wrapper.setPointerCapture(e.pointerId);}catch(_){}}const dt=Math.max(1,e.timeStamp-pull.t);pull.vx=(pull.vx+(e.clientX-pull.last)/dt)/2;pull.last=e.clientX;pull.t=e.timeStamp;ringAt=pull.ring0-dx/140;place();});
@@ -92,7 +92,25 @@ function mountTerritory(back=false){
   credit.querySelector('small').textContent='Scanned '+when.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
   credit.querySelector('em').hidden=mine;
  }
- async function turn(to){if(turning)return;turning=true;const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;territoryBack=to;face();if(!reduced)await new Promise(r=>setTimeout(r,750));if(!card.isConnected)return;(to?wrapper.querySelector('.return-front'):wrapper.querySelector('.turn-card')).focus({preventScroll:true});turning=false;}
+ // Rotate only the visible half. Safari can composite mirrored descendants
+ // through a preserve-3d parent when the card contains multiple canvases.
+ async function turn(to){
+  if(turning||spinning)return;
+  turning=true;
+  const sign=to?1:-1;
+  const rotate=async(a,b,easing)=>{
+   const pose=d=>'perspective(1100px) rotateY('+d+'deg)';
+   const anim=card.animate([{transform:pose(a)},{transform:pose(b)}],{duration:350,easing,fill:'forwards'});
+   try{await anim.finished;}finally{anim.cancel();}
+  };
+  try{
+   if(!stillMotion)await rotate(0,90*sign,'ease-in');
+   if(!card.isConnected)return;
+   territoryBack=to;face();
+   if(!stillMotion)await rotate(-90*sign,0,'ease-out');
+   if(card.isConnected)wrapper.querySelector(to?'.return-front':'.turn-card').focus({preventScroll:true});
+  }finally{turning=false;}
+ }
  wrapper.querySelector('.turn-card').onclick=()=>turn(true);wrapper.querySelector('.return-front').onclick=()=>turn(false);wrapper.querySelector('.back-month').onclick=()=>{const origin=territoryContext;if(origin?.fromCollection){current='S11';location.hash='S11';collectionMode='folders';collectionMonth=origin.month;collectionExpanded=origin.month;render();}else go('S11');};phone.querySelector('#back').onclick=()=>wrapper.querySelector('.back-month').click();face();territorySlide=0;buildGhosts();place();
 }
 

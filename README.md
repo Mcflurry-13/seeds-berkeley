@@ -30,3 +30,9 @@ Open the [phone demo](http://localhost:8000/) or [review](http://localhost:8000/
 [Maps](project/MAP_SOURCES.md) · [Seasons](project/SEASON_SOURCES.md) · [Runtime and model notices](project/assets/photo-depth) · [Font](project/assets/fonts)
 
 Third-party assets remain subject to their original terms. Check rights before reuse. 第三方素材遵循原有条款，另行使用前请核对授权。
+
+## 主屏幕 / Home Screen
+
+用 Safari 打开手机体验或演示页，分享 → 添加到主屏幕 → 如有「作为网页 App 打开」选项请开启 → 添加。从新图标启动，需要联网。
+
+Open the mobile or presentation link in Safari. Choose Share → Add to Home Screen, enable Open as Web App if offered, then tap Add. Launch from the new icon with an internet connection.

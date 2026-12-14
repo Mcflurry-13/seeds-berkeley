@@ -1,3 +1,7 @@
+## v0.48 · Safari 与主屏幕 / Safari and Home Screen
+翻卡中点切换可见面，手机底栏与滚动内容分离。手机与演示版各有独立主屏入口。
+Card faces swap at the midpoint. Mobile tabs sit outside scrolling content. Mobile and presentation have separate Home Screen launches.
+
 ## v0.47 · Presentation
 新增 presentation.html 独立英文演示页。左侧按参与者和运营分组，右侧为可交互的手机样机。保留手机和完整评审入口。
 Standalone English presentation with grouped Participant and Operator steps and a live phone. Mobile and review remain separate.

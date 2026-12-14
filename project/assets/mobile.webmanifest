@@ -1,0 +1,22 @@
+{
+  "name": "Seeds \u00b7 Berkeley",
+  "short_name": "Seeds",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#edf0eb",
+  "theme_color": "#1d3127",
+  "icons": [
+    {
+      "src": "seeds-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "seeds-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
