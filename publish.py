@@ -8,6 +8,7 @@ site=root/'dist'
 site.mkdir(exist_ok=True)
 shutil.copyfile(project/'mobile.html',site/'index.html')
 shutil.copyfile(project/'index.html',site/'review.html')
+shutil.copyfile(project/'presentation.html',site/'presentation.html')
 shutil.copytree(project/'assets',site/'assets',dirs_exist_ok=True)
 for doc in ['MAP_SOURCES.md','SEASON_SOURCES.md']:
     shutil.copyfile(project/doc,site/doc)

@@ -1,3 +1,7 @@
+## v0.47 · Presentation
+新增 presentation.html 独立英文演示页。左侧按参与者和运营分组，右侧为可交互的手机样机。保留手机和完整评审入口。
+Standalone English presentation with grouped Participant and Operator steps and a live phone. Mobile and review remain separate.
+
 ## v0.46 · 立体植被 / Volumetric planting
 不同株高、冠幅和分枝，立体花冠与花序，草莓使用匍匐株群。所有地块压低土壤高光，侧视按深度遮挡。仍为示意。
 Varied branching, crown spread, flower orientation and strawberry runners. All plots use soil highlight compression and depth occlusion. Illustrative scenes.

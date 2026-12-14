@@ -1,0 +1,17 @@
+html.present, .present body {height:100%;overflow:hidden;background:#edf0eb}
+.present body main {display:grid;grid-template-columns:clamp(218px,24vw,310px) minmax(0,1fr);height:100vh;height:100dvh;max-width:none}
+.present #nav {display:block;max-height:none;background:#fafbf8;border-right:1px solid #152d2112;padding:clamp(16px,3vh,36px) clamp(13px,1.65vw,26px);overflow:auto;scrollbar-width:thin;overscroll-behavior:contain}
+.present .wordmark {position:relative;font:640 clamp(27px,3.5vh,38px)/1.1 var(--sys);letter-spacing:-.065em;margin:0 10px clamp(20px,4vh,50px);color:#192b21}
+.present .wordmark span {color:#8ca68c}
+.present .group {display:block;margin:clamp(18px,3.2vh,40px) 12px 9px;font:600 11px/1.3 var(--sys);letter-spacing:.15em;color:#68796f}
+.present .jump {display:flex;align-items:center;gap:clamp(8px,1vw,16px);padding:0 12px;margin:2px 0;height:clamp(37px,5.15vh,53px);font:500 clamp(14px,1.15vw,16px)/1.2 var(--sys);border-radius:12px;color:#34453b;transition:background .16s}
+.present .jump span {margin:0;font:500 11px/1 ui-monospace,monospace;opacity:1;color:#76847b}
+.present .jump:hover {background:#e9efe6}
+.present .jump.active {background:#20362a;color:white}
+.present .jump.active span {color:#c2deb7}
+.present #stage {position:relative;display:block;overflow:hidden;padding:0;background:radial-gradient(ellipse at 80% 85%,#d1dfd3,transparent 64%),linear-gradient(140deg,#f5f6f3,#e4eae6)}
+.present #stage #phone {position:absolute;top:50%;left:50%;width:393px;max-width:none;height:852px;margin:0;transform:translate(-50%,-50%) scale(var(--fit,1));box-shadow:0 28px 65px #21372b2b,0 3px 9px #21372b0b;overscroll-behavior:contain}
+.present #expand {position:absolute;right:0;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;background:#ffffffa6;color:#324938;display:grid;place-items:center}
+.present #expand[hidden]{display:none}
+.present #expand:hover {background:white}
+@media(max-width:660px){.present body main{grid-template-columns:158px 1fr}.present #nav{padding:18px 6px}.present .jump{font-size:13px;padding:0 7px}.present .jump span{display:none}.present #expand{right:-5px;width:32px;height:32px}}

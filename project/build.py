@@ -31,3 +31,13 @@ print('Built index.html and screen-specs.md:',len(screens),'screens')
 mobile=html.replace('<html lang="zh-CN">','<html lang="en" class="mobile">').replace('initial-scale=1','initial-scale=1,viewport-fit=cover')
 mobile=mobile[:mobile.index('<title>')]+'<title>Seeds · Berkeley</title>'+mobile[mobile.index('</title>')+8:]
 (ROOT/'mobile.html').write_text(mobile)
+
+# Presentation shares the live prototype but omits the review panels and documents.
+head=mobile.split('<title>',1)[0].replace('class="mobile"','class="present"')
+shell='''<title>Seeds · Presentation</title><style>'''+css+(ROOT/'src/presentation.css').read_text()+'''</style></head>
+<body><main><aside id="nav" aria-label="Demo steps"></aside>
+<section class="stage" id="stage"><div class="phone" id="phone"></div>
+<button id="expand" aria-label="Full screen" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6"/></svg></button></section></main><script>'''
+steps=[{k:s[k] for k in ('id','en','next','requirement','cta_en','exception_en')} for s in screens]
+demo='const screens='+json.dumps(steps)+';const uiCopy='+json.dumps(copy,ensure_ascii=False)+';\nconst terrainPoints='+data.split('const terrainPoints=',1)[1]
+(ROOT/'presentation.html').write_text(head+shell+demo.replace('</','<\\/')+js+'\n'+(ROOT/'src/presentation.js').read_text()+'</script></body></html>')

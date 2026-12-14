@@ -2,11 +2,11 @@
 
 Interactive studio prototype · 手机交互原型与桌面评审工作区
 
-[手机体验 / Mobile](https://seeds-berkeley.vercel.app/) · [桌面评审 / Review](https://seeds-berkeley.vercel.app/review) · [运营地图 / Operator](https://seeds-berkeley.vercel.app/#O01) · [下载源码 / Download ZIP](https://github.com/Mcflurry-13/seeds-berkeley/archive/refs/heads/main.zip)
+[演示 / Presentation](https://seeds-berkeley.vercel.app/presentation) · [手机体验 / Mobile](https://seeds-berkeley.vercel.app/) · [桌面评审 / Review](https://seeds-berkeley.vercel.app/review) · [运营地图 / Operator](https://seeds-berkeley.vercel.app/#O01) · [下载源码 / Download ZIP](https://github.com/Mcflurry-13/seeds-berkeley/archive/refs/heads/main.zip)
 
 ## 中文
 
-解压后保留整个文件夹。双击 `project/index.html` 进入桌面评审，可以切换 13 个页面、查看页面规则和 PRD。双击 `project/mobile.html` 打开无评审栏的体验版。手机使用已部署的 HTTPS 首页。运营地图入口为 `/#O01`，桌面评审入口为 `/review`。
+解压后保留整个文件夹。双击 `project/presentation.html` 打开英文演示版。点击左侧步骤或直接操作手机样机。双击 `project/index.html` 进入桌面评审，可以切换 13 个页面、查看页面规则和 PRD。双击 `project/mobile.html` 打开无评审栏的体验版。手机使用已部署的 HTTPS 首页。运营地图入口为 `/#O01`，桌面评审入口为 `/review`。
 
 修改 `project/src/` 下的源码或 project 中的规则与文案，运行以下命令重建并预览。无需安装 npm 依赖。请把源码与重新生成的页面一起提交。
 
@@ -19,9 +19,9 @@ python3 -m http.server 8000 --directory dist
 
 ## English
 
-Extract the entire ZIP. Open `project/index.html` to review all 13 screens, rules and PRD, or `project/mobile.html` for the standalone experience. On a phone use the deployed HTTPS site. Use `/#O01` for the operator map and `/review` for desktop review on Vercel.
+Extract the entire ZIP. Open `project/presentation.html` for the English presentation. Select a step on the left or interact directly with the phone. Open `project/index.html` to review all 13 screens, rules and PRD, or `project/mobile.html` for the standalone experience. On a phone use the deployed HTTPS site. Use `/#O01` for the operator map and `/review` for desktop review on Vercel.
 
-Edit `project/src/` or the copy and specifications in project. Run the commands above to rebuild both pages and serve the static site. No npm dependencies are needed. Commit the regenerated pages alongside source changes.
+Edit `project/src/` or the copy and specifications in project. Run the commands above to rebuild all three pages and serve the static site. No npm dependencies are needed. Commit the regenerated pages alongside source changes.
 
 Open the [phone demo](http://localhost:8000/) or [review](http://localhost:8000/review.html). Camera access requires consent and HTTPS or localhost. Collections stay in the current browser. Dispensing, directions, community visits, depth and seasonal growth are illustrative. Do not treat them as measurements or planting guidance.
 
