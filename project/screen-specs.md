@@ -6,8 +6,8 @@ Generated from screens.json. Edit screens.json, not this file.
 
 ### S01 / 活动地图 / R01
 
-- **entry**: 用户在校园里看到机器，用手机碰一碰（NFC）后直接打开本页；这是全流程唯一一次碰机器。回访用户也可直接打开 App。
-- **hierarchy**: 固定初始相机 yaw −0.35 / pitch 0.72 / zoom 1.5 和屏幕平移；完整三维地形，无 CSS 裁切遮罩。拖拽环绕后可复位。 点地块浮标后直接进入 S02 放大视图，不再弹出底部说明气泡。 Sow 标记本月播种地，其他地点可回访。
+- **entry**: 打开活动地图，选择一个可用地块。
+- **hierarchy**: 固定初始相机 yaw −0.35 / pitch 0.72 / zoom 1.5 和屏幕平移；完整三维地形，无 CSS 裁切遮罩。拖拽环绕后可复位。 点地块浮标后直接进入 S02 放大视图，不再弹出底部说明气泡。
 - **cta**: 查看地块
 - **exception**: 活动关闭/无名额时显示本轮成果和下一次动态；不允许领种
 - **next**: S02
@@ -15,8 +15,8 @@ Generated from screens.json. Edit screens.json, not this file.
 ### S02 / 推荐地块 / R02
 
 - **entry**: 从地图点击已批准且可参与的地块
-- **hierarchy**: 地图放大至 3.3，左侧卡片显示本地块最近一次播种主题。仅本月指定地块可领种，其他地块先导航至原地块，确认到达后扫描；另可选择本月播种地领种。
-- **cta**: 领种或回访扫描
+- **hierarchy**: 地图放大至 3.3，卡片显示所选地块的植物。唯一操作为领种，保留当前地块。
+- **cta**: 领种
 - **exception**: 名额冲突保留活动上下文，推荐另一个可用地块；不过度选择
 - **next**: S03
 
@@ -30,7 +30,7 @@ Generated from screens.json. Edit screens.json, not this file.
 
 ### S04 / 步行导航 / R04
 
-- **entry**: 领取确认后，或选择回访地块后，目标地块固定
+- **entry**: 确认已领取所选地块的种子
 - **hierarchy**: 方向层采用“查找”式布局：左上 FINDING 与地块名、右上关闭、中央圆环与随方位点轻摆的大箭头、左下大字方向读数与 Demo direction 标注、底部到达按钮。点击地图浮标打开大箭头方向层；可关闭回地图或确认到达后开始扫描。箭头为固定方向示意，无实时定位、距离或朝向传感器。 （v0.12）路径为圆头虚线的平滑曲线，从起点逐段显现，之后一个光点沿路径循环移动示意方向。路径是示意，不是真实路线。 （v0.12.1）去掉沿路径移动的光点；虚线逐段显现、停留、淡出，循环。 （v0.13）路线起点移到左下，绕开步骤气泡和地块标记；地块名不换行。 （v0.15）进入时不显示路线：只有放大、带脉冲与 “Tap for the route” 提示的目的地标记。点标记后步骤浮窗自上而下展开、虚线路线同时绘制，随后浮窗下方出现 “Go to this spot”，点它进入方向指引层；“I’m here · Start scanning” 只在方向层。页面底部黑色按钮已删除。 （v0.20）地块标记右移（约在画面 3/4 处）；“Go to this spot” 移到右下角、地图按钮上方，不再压住路线起点。 （v0.21）浮窗压缩（高约 147px），“Go to this spot” 放回浮窗正下方，路线起点在其下方不被遮挡；取代 v0.20 的右下角位置。 （v0.24）进入时地块名和 “Tap for the route” 改到标记左侧，不再被右边缘裁掉；路线显示后隐藏地块名（浮窗里已有）。
 - **cta**: 我已到达，开始扫描
 - **exception**: GPS 拒绝/漂移：地标图、文字路线和实体地块编号；可求助，不凭 GPS 自动认定到达
@@ -38,7 +38,7 @@ Generated from screens.json. Edit screens.json, not this file.
 
 ### S05 / 扫描土地 / R05
 
-- **entry**: 到达指定地块或从 S02 回访
+- **entry**: 确认已到达所选地块
 - **hierarchy**: 点 Start scanning 后仅请求摄像头，现场取一帧，在本机估算深度，随后关闭摄像头。界面保留点阵。不可用时标明示例。
 - **cta**: 开始扫描／查看预览
 - **exception**: 本地模拟未调用真实相机；减少动态模式保留开始与确认步骤，但跳过扫描动画。
@@ -47,8 +47,8 @@ Generated from screens.json. Edit screens.json, not this file.
 ### S06 / 扫描预览 / R05
 
 - **entry**: 扫描或替代记录产生
-- **hierarchy**: 地块由下往上生成，扫描环淡出，外围粒子轻移。十二月三块地都开花。回访可直接进入 S08。 v0.45 野草莓例外，冬季保留低矮叶丛，背面展示同种植物的季节模拟。
-- **cta**: 开始播种或保留回访扫描
+- **hierarchy**: 地块由下往上生成，扫描环淡出，外围粒子轻移。十二月三块地都开花。 v0.45 野草莓例外，冬季保留低矮叶丛，背面展示同种植物的季节模拟。
+- **cta**: 开始播种
 - **exception**: Wickson 采用校园地图局部。溪岸与草坡为未核实位置的参考图，暂用于 Grinnell 和 Goodspeed。形状、土层和高度仅示意。相机不可用时使用示例地块。
 - **next**: S07
 
@@ -62,8 +62,8 @@ Generated from screens.json. Edit screens.json, not this file.
 
 ### S08 / 生成并保存档案 / R07
 
-- **entry**: 确认播种或选择保留回访扫描
-- **hierarchy**: 浅色确认卡展示植物、地块与本机时间，区分播种和回访。地块静止，粒子轻移，确认后加入收藏。
+- **entry**: 确认已完成播种
+- **hierarchy**: 卡片显示植物、地块与本机时间。手指拖动整张卡片可倾斜，松开复位。鼠标悬停保留。仅点击确认后保存。
 - **cta**: 保存到收藏
 - **exception**: 确认前无超时自动保存；取消不写入。减少动态仍需确认。按地块、月份、年份去重；存储失败标记仅本次会话。
 - **next**: S11
@@ -112,8 +112,8 @@ Generated from screens.json. Edit screens.json, not this file.
 
 ### S01 / Event map / R01
 
-- **entry**: The participant sees the machine on campus and taps it with their phone (NFC), which opens this screen; this is the only tap in the whole flow. Returning participants can also open the app directly.
-- **hierarchy**: Fixed initial camera yaw −0.35 / pitch 0.72 / zoom 1.5 with screen translation; complete 3D terrain without CSS masks. Orbit and reset remain available. Tapping a field marker goes straight to the S02 close-up; no bottom info bubble. Sow marks the assigned site. Other fields are open for return scans.
+- **entry**: Open the campus map and select an available field.
+- **hierarchy**: Fixed initial camera yaw −0.35 / pitch 0.72 / zoom 1.5 with screen translation; complete 3D terrain without CSS masks. Orbit and reset remain available. Tapping a field marker goes straight to the S02 close-up; no bottom info bubble.
 - **cta**: View plot
 - **exception**: When closed or full, show outcomes and future updates; disable collection
 - **next**: S02
@@ -121,8 +121,8 @@ Generated from screens.json. Edit screens.json, not this file.
 ### S02 / Recommended plot / R02
 
 - **entry**: Select an approved, available plot from the map
-- **hierarchy**: Zoom to 3.3. The card shows the latest planting for this site. Only the assigned field offers seeds. Other fields offer directions before scanning and a separate shortcut to the monthly seed pickup.
-- **cta**: Collect seeds or get directions
+- **hierarchy**: Zoom to 3.3. Show the selected plant and one Collect seeds action. Keep the selected plot throughout pickup and directions.
+- **cta**: Collect seeds
 - **exception**: On conflict, preserve event context and recommend another available plot; keep choice simple
 - **next**: S03
 
@@ -136,7 +136,7 @@ Generated from screens.json. Edit screens.json, not this file.
 
 ### S04 / Walking navigation / R04
 
-- **entry**: After pickup or selecting a revisit destination
+- **entry**: Confirm pickup for the selected field
 - **hierarchy**: Finder-style layout: FINDING label and plot name top-left, close top-right, centred ring with a gently swaying arrow and bearing dot, large direction readout bottom-left with a Demo direction note, arrival action at the bottom. Tap marker for a large-arrow overlay; close to return or start scanning on arrival. Fixed illustrative bearing; no live location, distance or heading sensor. (v0.12) The route is a smooth curve of round-capped dashes that draws itself from the start, then a light dot travels along it on a loop to show direction. The route is illustrative, not a real path. (v0.12.1) The travelling dot is removed; the dashes draw on, hold, fade out and repeat. (v0.13) The route starts lower left and stays clear of the steps bubble and the pin; the place name does not wrap. (v0.15) No route on entry: only the enlarged, pulsing destination marker with a “Tap for the route” hint. Tapping it unfolds the step panel top-down while the dashed route draws, then “Go to this spot” appears under the panel and opens the direction layer; “I’m here · Start scanning” lives only there. The black button at the page bottom is removed. (v0.20) The plot marker moves right (about three quarters across); “Go to this spot” moves to the bottom right above the map controls, clear of the route start. (v0.21) The panel is tighter (about 147px tall) and “Go to this spot” is back directly under it, with the route start clear below; replaces the v0.20 bottom-right position. (v0.24) On entry the plot name and “Tap for the route” sit to the left of the marker, no longer clipped at the right edge; once the route shows, the plot name is hidden (the panel already names it).
 - **cta**: I’m at the plot · Start scanning
 - **exception**: If GPS is denied/inaccurate, use landmark images, written directions and physical plot ID; offer help, not automatic arrival claims
@@ -144,7 +144,7 @@ Generated from screens.json. Edit screens.json, not this file.
 
 ### S05 / Scan the ground / R05
 
-- **entry**: Arrive at the assigned field or revisit from S02
+- **entry**: Confirm arrival at the selected field
 - **hierarchy**: Start scanning requests video only. A single frame is processed locally and the camera stops. The dot field stays visible. Fallback is identified as sample ground.
 - **cta**: Start scanning / Review scan
 - **exception**: Local simulation does not access a real camera. Reduced motion preserves start and review actions but skips the animated scan.
@@ -153,8 +153,8 @@ Generated from screens.json. Edit screens.json, not this file.
 ### S06 / Scan preview / R05
 
 - **entry**: Scan or fallback record available
-- **hierarchy**: Build the field from the ground up, fade out the ring and keep the outer particles drifting. All three fields bloom in December. Return scans go directly to S08. v0.45 exception for woodland strawberry: low winter foliage and a simulated annual cycle of the same species.
-- **cta**: Start sowing or keep this scan
+- **hierarchy**: Build the field from the ground up, fade out the ring and keep the outer particles drifting. All three fields bloom in December. v0.45 exception for woodland strawberry: low winter foliage and a simulated annual cycle of the same species.
+- **cta**: Start sowing
 - **exception**: Wickson uses a campus map crop. Creek and meadow samples stand in for Grinnell and Goodspeed. Locations unverified. Shape, soil and height are illustrative. Sample ground is used when capture is unavailable.
 - **next**: S07
 
@@ -168,8 +168,8 @@ Generated from screens.json. Edit screens.json, not this file.
 
 ### S08 / Generate and save archive / R07
 
-- **entry**: Confirm sowing or keep a return scan
-- **hierarchy**: A light card shows the plant, field and local time for a sowing or return scan. The plot stays still while particles drift. Save only on confirmation.
+- **entry**: Confirm sowing
+- **hierarchy**: The card shows plant, field and local time. Drag to tilt, release to reset, or hover with a mouse. Save only on confirmation.
 - **cta**: Save to collection
 - **exception**: No timed auto-save before confirmation. Cancel writes nothing. Reduced motion still requires confirmation. Deduplicate by plot, month and year; storage failure is labeled session-only.
 - **next**: S11

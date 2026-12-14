@@ -25,8 +25,7 @@ function siteForMonth(month){
  const {id:name,u,v}=fieldSites.find(f=>siteKey(f.id)===plantingPlan[month].site);
  return {name,u,v};
 }
-function canSow(id){return plantingPlan[activeMonth].site===siteKey(id);}
-let revisit=false;
+
 let seasonValue=3;
 // Illustrative species, anchored in the same coordinates as the photo samples.
 function fieldFlora(plan,month){

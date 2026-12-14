@@ -1,3 +1,7 @@
+## v0.52 · Pickup before directions
+选地后统一领种，确认领取后再导航到所选地块。保存卡支持触摸拖动、松开复位。
+All plots follow pickup before directions. Drag the save card to tilt it and release to reset.
+
 ## v0.51 · Field routes
 回访先导航再扫描，另可进入本月领种流程。手机顶部颜色跟随页面。
 Revisits start with directions. Monthly seed pickup is accessible from every field. Mobile chrome follows screen colors.

@@ -42,10 +42,10 @@ S03 uses smaller type. O01 and O02 share a month picker with arrow keys, Escape 
 
 ## v0.35 · Monthly planting and field visits
 ## 中文
-每月一个种子主题及指定地块。S02 回访走 S04 → S05 → S06 → S08。按地点延续最近一次播种主题，十二月三块地均开花。O01 等高线地图与列表共享月份、选中地块和扫描人数，O02 按月显示库存。plantingPlan 为可替换示例，使用三种点云形态。人数按地块月度统计，跨地块求和。未联网，无真实花期或多人扫描验证。
+每月推荐一个主题及地块。每个可选地块只显示领种，种子匹配所选地块。S02 选地 → S03 领种 → S04 导航 → S05 扫描 → S06 预览 → S07 播种 → S08 保存。回看记录从收藏进入。按地点延续最近一次播种主题，十二月三块地均开花。O01 等高线地图与列表共享月份、选中地块和扫描人数，O02 按月显示库存。plantingPlan 为可替换示例，使用三种点云形态。人数按地块月度统计，跨地块求和。未联网，无真实花期或多人扫描验证。
 
 ## English
-Each month pairs one seed theme with a field. Return visits follow S02 → S04 → S05 → S06 → S08. Each site retains its latest planting. All three bloom in December. O01 map and list share month, field and counts. O02 shows monthly stock. The sample plantingPlan uses three plant forms. Totals sum monthly counts per field. Bloom and community activity are illustrative and offline.
+The monthly theme suggests a field. Every available plot follows S02 → S03 → S04 → S05 → S06 → S07 → S08. Collect the selected plot’s seeds before directions. View past scans in Collection. Each site retains its latest planting. All three bloom in December. O01 map and list share month, field and counts. O02 shows monthly stock. The sample plantingPlan uses three plant forms. Totals sum monthly counts per field. Bloom and community activity are illustrative and offline.
 
 ## v0.33 · Field capture and growth
 

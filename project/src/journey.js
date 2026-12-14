@@ -125,6 +125,6 @@ function showDirection(trigger){
 }
 function polishScreen(){
  const phone=document.querySelector('#phone');phone.querySelectorAll('.sheet>.eyebrow').forEach(n=>n.remove());
- if(current==='S06'){phone.querySelector('.app-title').textContent='Scan Preview';phone.querySelector('.sheet h3')?.remove();phone.querySelector('.sheet p')?.remove();phone.querySelector('#continue').textContent=revisit?'Keep this scan':'Start sowing';}
+ if(current==='S06'){phone.querySelector('.app-title').textContent='Scan Preview';phone.querySelector('.sheet h3')?.remove();phone.querySelector('.sheet p')?.remove();phone.querySelector('#continue').textContent='Start sowing';}
  phone.querySelectorAll('.cloud-caption').forEach(n=>{if(current!=='S06')n.hidden=true;});
 }
