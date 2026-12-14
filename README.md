@@ -2,7 +2,7 @@
 
 Interactive studio prototype · 手机交互原型与桌面评审工作区
 
-[下载源码 / Download ZIP](https://github.com/Mcflurry-13/seeds-berkeley/archive/refs/heads/main.zip)
+[手机体验 / Mobile](https://seeds-berkeley.vercel.app/) · [桌面评审 / Review](https://seeds-berkeley.vercel.app/review) · [运营地图 / Operator](https://seeds-berkeley.vercel.app/#O01) · [下载源码 / Download ZIP](https://github.com/Mcflurry-13/seeds-berkeley/archive/refs/heads/main.zip)
 
 ## 中文
 
