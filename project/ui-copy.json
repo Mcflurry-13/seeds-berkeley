@@ -1,0 +1,80 @@
+{
+  "S01": [
+    "本轮活动，从这里开始",
+    "看看开放的地块，领取对应种子。",
+    "This event starts here",
+    "Explore an open plot and collect its seeds."
+  ],
+  "S02": [
+    "推荐地块 A–03",
+    "一份种子，一个明确的目的地。",
+    "Your selected field",
+    "Confirm this plot, then collect its seed pod from the station."
+  ],
+  "S03": [
+    "领取你的种子包",
+    "从亮起的格子取出种子，核对地块编号。",
+    "Meet your seed station",
+    "Connect to the station. Collect the pod when its compartment opens."
+  ],
+  "S04": [
+    "前往 A–03",
+    "沿活动路线走，到达后核对现场编号。",
+    "From station to field",
+    "Find the selected field marker. Begin scanning once you are there."
+  ],
+  "S05": [
+    "留下这块地的形状",
+    "缓慢移动手机，记录眼前的地面。",
+    "A place, taking shape",
+    "Capture the ground and the plants around your field."
+  ],
+  "S06": [
+    "这是你记录的地块",
+    "检查形状，然后开始播种。",
+    "Your captured patch",
+    "Check its shape, then begin sowing."
+  ],
+  "S07": [
+    "把种子种在这里",
+    "跟随种子包的图示指引，完成后告诉我们。",
+    "Sow your seeds here",
+    "Follow the packet’s instructions, then confirm when finished."
+  ],
+  "S08": [
+    "保存这一次参与",
+    "先看看这张卡片；确认加入收藏后才会保存。",
+    "Review before you save",
+    "See your memory card first. Nothing is saved until you add it to your Collection."
+  ],
+  "S09": [
+    "属于你的参与记忆",
+    "地点、植物与这一天，留在这张卡片里。",
+    "A memory of your contribution",
+    "Keep the place, plant and moment in one card."
+  ],
+  "S10": [
+    "与季节一起想象",
+    "看看这片植物在不同季节可能的样子。",
+    "Imagine the changing seasons",
+    "Explore how this planting might change through the year."
+  ],
+  "S11": [
+    "我的 territory",
+    "收藏参与过的地点，打开它们的新消息。",
+    "My territories",
+    "Keep your places and read their updates."
+  ],
+  "O01": [
+    "地块总览",
+    "每块地的播种与扫描人数。",
+    "Fields",
+    "Sowing and scanning by field."
+  ],
+  "O02": [
+    "种子机库存",
+    "本月种子与剩余包数。",
+    "Seed machine",
+    "This month’s seeds and packets left."
+  ]
+}
