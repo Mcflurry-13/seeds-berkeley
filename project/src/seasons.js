@@ -30,15 +30,15 @@ let revisit=false;
 let seasonValue=3;
 // Illustrative species, anchored in the same coordinates as the photo samples.
 function fieldFlora(site,month){
- const {form:id,tint}=planting(site,month);
+ const {form:id,tint,plant}=planting(site,month);
  const petals=tint.slice(1).match(/../g).map(n=>parseInt(n,16));
  const december=month===11;
- let seed=Number(id)*193;
+ let seed=Number(id)*193+plant.length*37;
  const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
- const pts=[],berry=id==='02',yarrow=id==='03',tau=Math.PI*2;
+ const pts=[],yarrow=id==='03',tau=Math.PI*2;
  const cycle=(peak)=>.5+.5*Math.cos((month-peak)*tau/12);
- const bloom=december?1:cycle(berry?3:yarrow?5:4),dry=cycle(8)**3;
- const green=berry?[72,151,79]:yarrow?[137,184,148]:[105,156,68];
+ const bloom=december?1:cycle(yarrow?5:4),dry=cycle(8)**3;
+ const green=yarrow?[137,184,148]:[105,156,68];
  const leaf=[green[0]+dry*46,green[1]-dry*20,green[2]-dry*35];
  function dot(x,y,z,c,size=1,l=.72+rand()*.47){
   pts.push([x,y,z,c[0]*l,c[1]*l,c[2]*l,size]);
@@ -59,45 +59,72 @@ function fieldFlora(site,month){
    dot(x+ca*t*len-sa*side,h,z+sa*t*len+ca*side,leaf,1.3,(Math.abs(s)<.07?1.32:.62+.35*t+.2*s)+.16*rand());
   }
  }
- function blossom(x,y,z,r,orange){
-  for(let i=0;i<(orange?660:280);i++){
-   const a=rand()*tau,d=Math.sqrt(rand()),k=d*r*(.84+.16*Math.cos(5*a));
-   const c=d<.28?[255,181,45]:petals.map(v=>v*(.83+.19*d));
-   dot(x+k*Math.cos(a),y+k*Math.sin(a)*.88+k*d*.23,z-k*Math.sin(a)*.46,c,1.55,.86+rand()*.19);
+ // Sample an oriented corolla around the stem axis, including the throat.
+ function blossom(x,y,z,r,heading,elevation,fluted){
+  const ca=Math.cos(heading),sa=Math.sin(heading),ct=Math.cos(elevation),st=Math.sin(elevation);
+  const twist=rand()*tau,depth=fluted?.92:.23;
+  for(let i=0;i<(fluted?950:185);i++){
+   const a=rand()*tau,t=Math.sqrt(rand()),rim=.84+.16*Math.cos(5*a+twist);
+   const d=r*t*rim,u=d*Math.cos(a),v=d*Math.sin(a);
+   const axial=r*(depth*t**.72+.15*t*t+.1*Math.sin(3*a)*t);
+   const radial=ct*axial-st*v;
+   dot(x+ca*radial-sa*u,y+st*axial+ct*v,z+sa*radial+ca*u,
+    t<.29?[255,183,58]:petals,fluted?1.85:1.53,.65+.35*t+.1*Math.cos(a)+.1*rand());
   }
  }
- const beds=berry?[[-.28,.03,.2],[.08,-.17,.24],[.19,.17,.15]]:yarrow?[[-.24,-.09,.37],[.19,.045,.31],[.28,-.16,.22]]:[[.05,-.14,.38],[-.27,.04,.23],[.23,.10,.27]];
- for(const [cx,cz,height] of beds){
-  for(let j=0;j<(berry?10:7);j++){
-   const a=j*2.4,dx=Math.cos(a),dz=Math.sin(a),x=cx+.083*dx,z=cz+.083*dz;
-   const h=height*(.61+rand()*.39)*(.91+.1*bloom);
-   stem(cx,-.025,cz,x,h,z,.005);
-   if(berry){
-    for(let i=-1;i<=1;i++)blade(x,h,z,a+i*.98,.083,.031,.032);
-    if(j%3===0&&(!december||j===0)){
-     const fruit=cycle(5.5),r=.018+.019*fruit;
-     stem(x,h,z,x,h-.028,z+.04);
-     for(let k=0;k<440;k++){
-      const t=rand(),b=rand()*tau,R=r*Math.sin(Math.PI*t)**.65*(1.12-.52*t);
-      dot(x+R*Math.cos(b),h-.025-t*r*1.9,z+.04+R*Math.sin(b),k%17?[250,50,38]:[255,214,94],1.65);
-     }
-    }else if(j<=2+6*bloom)blossom(x,h+.043,z,december?.038:.026,false);
-   }else{
-    for(let k=1;k<=5;k++){
-     const t=k*.15,A=a+2.4*k,u=cx+(x-cx)*t,v=cz+(z-cz)*t;
-     if(yarrow){
-      for(let q=0;q<6;q++)for(const sign of [-1,1])
-       blade(u+.011*q*Math.cos(A),h*t+.007*q,v+.011*q*Math.sin(A),A+sign*.64,.035-q*.003,.005,.016);
-     }else blade(u,h*t,v,A,.074,.017,.04);
-    }
-    if(j>1+5*bloom)continue;
+ // Root, height, branch count, reach and lean. Satellites share no radial template.
+ const beds=yarrow?[[-.13,-.15,.39,6,.14,-.042],[.205,.075,.245,3,.091,.063],[-.27,.116,.14,2,.065,-.018],[.09,-.21,.176,1,.04,.031]]:
+ [[.082,-.13,.36,8,.156,.052],[-.23,.035,.248,4,.133,-.042],[.17,.193,.126,2,.06,.03]];
+ for(const [cx,cz,height,count,reach,lean] of beds){
+  const start=rand()*tau;
+  // Lower leaves spread from the crown, below the flowering shoots.
+  for(let j=0;j<count+3;j++){
+   const b=start+j*2.4,L=reach*(.58+.58*rand()),H=.045+.075*rand();
+   if(!yarrow){blade(cx,.023,cz,b,L,.026,H);continue;}
+   const dx=Math.cos(b)*L,dz=Math.sin(b)*L;
+   stem(cx,.018,cz,cx+dx,H,cz+dz);
+   for(let q=1;q<=8;q++)for(const side of [-1,1]){
+    const t=q/9;
+    blade(cx+t*dx,.018+(H-.018)*t,cz+t*dz,b+side*.91,L*(.4-.22*t),.008,.019);
+   }
+  }
+  for(let j=0;j<count;j++){
+   const a=start+j*2.4+rand()*.61,dx=Math.cos(a),dz=Math.sin(a);
+   const span=reach*(.22+.84*rand()),x=cx+lean+span*dx,z=cz+span*dz;
+   const h=height*(1.04-.34*span/reach+.21*rand())*(.91+.1*bloom);
+   const joint=t=>[cx+(x-cx)*t+dz*.024*Math.sin(t*Math.PI),h*t,cz+(z-cz)*t-dx*.024*Math.sin(t*Math.PI)];
+   let prev=[cx,-.015,cz];
+   const steps=3+Math.floor(rand()*4);
+   for(let k=1;k<=steps;k++){
+    const t=k/(steps+1),pos=joint(t),[u,H,v]=pos,A=a+2.4*k;
+    stem(...prev,...pos,.005);prev=pos;
+    const len=(.048+.063*rand())*(1.24-t*.62)*(height+.69);
     if(yarrow){
-     for(let k=0;k<13;k++){
-      const b=k*2.4,R=Math.sqrt(k)*.013,X=x+R*Math.cos(b),Z=z+R*Math.sin(b),Y=h+.04-R*.26+rand()*.008;
-      stem(x,h-.013,z,X,Y,Z);
-      blossom(X,Y,Z,.009+bloom*(december?.008:.005),false);
+     const lift=len*(.24+rand()*.64);
+     stem(u,H,v,u+len*Math.cos(A),H+lift,v+len*Math.sin(A));
+     for(let q=0;q<7;q++)for(const sign of [-1,1]){
+      const f=q/7;
+      blade(u+len*f*Math.cos(A),H+lift*f,v+len*f*Math.sin(A),A+sign*.81,len*(.42-.27*f),.006,.014);
      }
-    }else blossom(x,h,z,.038+bloom*(december?.017:.014),true);
+    }else for(const side of [0,Math.PI])blade(u,H,v,A+side,len,.024,.056*rand()-.008);
+   }
+   stem(...prev,x,h,z);
+   if(j>count*(.18+.82*bloom)||count===1)continue;
+   if(yarrow){
+    const n=6+Math.floor(11*rand()),spread=.028+.035*rand();
+    for(let k=0;k<n;k++){
+     const b=a+k*2.4,R=Math.sqrt(k/n)*spread,X=x+R*Math.cos(b),Z=z+R*Math.sin(b),Y=h+.035-R*.27+.012*rand();
+     stem(x,h,z,X,Y,Z);
+     blossom(X,Y,Z,(.009+.009*rand())*(.74+.4*bloom),b,.72+.84*rand(),false);
+    }
+   }else{
+    const r=(.027+rand()*.027)*(.78+.32*bloom);
+    blossom(x,h,z,r,a,.28+rand()*1.05,true);
+    if(rand()<.52){
+     const pos=joint(.73),b=a+1.8,X=pos[0]+.06*Math.cos(b),Z=pos[2]+.06*Math.sin(b);
+     stem(...pos,X,h-.04,Z);
+     blossom(X,h-.04,Z,r*.61,b,.37+rand()*.84,true);
+    }
    }
   }
  }
@@ -165,7 +192,7 @@ function setupSeason(host,container,record){
 
 // Seasonal study of an established Fragaria vesca colony. Leaf positions
 // persist across months. The monthly event schedule does not drive phenology.
-function woodlandPatch(m){
+function woodlandPatch(m,wild=false){
  const pts=[],tau=2*Math.PI;
  const vigor=[.66,.78,.9,1,1,.98,.91,.78,.69,.65,.68,.64][m];
  const dry=[0,0,0,0,0,.12,.45,.7,.8,.46,.08,0][m];
@@ -188,7 +215,7 @@ function woodlandPatch(m){
    point(x+len*t*cs-w*sn,y+len*(slope*t+.18*Math.sin(t*Math.PI))+.16*Math.abs(w),z+len*t*sn+w*cs,green,(rib?1.32:.72+.34*t+.15*v)+rand()*.12);
   }
  }
- const crowns=[[-.105,-.065,1,10],[.197,.081,.76,7],[-.30,.135,.45,4],[.25,-.165,.33,3]];
+ const crowns=wild?[[.115,-.09,1,12],[-.213,.06,.68,6],[.245,.15,.42,3],[-.263,-.152,.29,2]]:[[-.105,-.065,1,10],[.197,.081,.76,7],[-.30,.135,.45,4],[.25,-.165,.33,3]];
  for(const [i,[cx,cz,s,n]] of crowns.entries()){
   seed=73+13*i;
   const size=s*vigor;
@@ -208,7 +235,7 @@ function woodlandPatch(m){
  for(const [i,[x,z,h,start,r]] of [[-.19,.08,.224,2,.048],[.028,-.08,.26,2.7,.041],[.235,.17,.188,3.2,.036],[-.093,-.19,.216,3.8,.032],[.11,.115,.194,4.2,.035]].entries()){
   const age=m-start;if(age<-.55||age>2.85)continue;
   seed=390+i;
-  const [cx,cz]=crowns[i===2||i===4?1:0],fruit=age>=1.18;
+  const [cx,cz]=crowns[wild?(x<0?1:0):(i===2||i===4?1:0)],fruit=age>=1.18;
   const y=fruit?h-.053:h;
   stalk(cx,.018,cz,x,y,z,fruit?.09:.018);
   if(fruit){
@@ -223,7 +250,8 @@ function woodlandPatch(m){
    for(let k=0;k<1550;k++){
     const a=rand()*tau,t=Math.sqrt(rand()),d=t*r*(.78+.22*Math.cos(5*a))*open;
     const v=d*Math.sin(a),u=d*Math.cos(a);
-    point(x+u,y+v*Math.sin(tilt)+.26*t*d,z-v*Math.cos(tilt),t<.34?[245,170,32]:[250,247,231],.9+.13*rand(),1.85);
+    const b=i*2.4+.25,q=-v*Math.cos(tilt);
+    point(x+u*Math.cos(b)-q*Math.sin(b),y+v*Math.sin(tilt)+.35*t*d,z+q*Math.cos(b)+u*Math.sin(b),t<.34?[245,170,32]:[250,247,231],.9+.13*rand(),1.85);
    }
   }
  }

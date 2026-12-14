@@ -1,3 +1,7 @@
+## v0.46 · 立体植被 / Volumetric planting
+不同株高、冠幅和分枝，立体花冠与花序，草莓使用匍匐株群。所有地块压低土壤高光，侧视按深度遮挡。仍为示意。
+Varied branching, crown spread, flower orientation and strawberry runners. All plots use soil highlight compression and depth occlusion. Illustrative scenes.
+
 ## v0.45 · Mobile and woodland strawberry
 ## 中文
 新增 mobile.html 手机入口。野草莓卡全年展示同一成年株群的季节示意，冬季叶丛，春季开花，夏季果实。背面不再显示虚构的扫描人。Wickson 土壤压低高光。无真实物候记录。

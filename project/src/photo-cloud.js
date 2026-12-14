@@ -100,7 +100,7 @@ function soilGeometry(source){
     }
     if(random()<.61){
      const depth=random();
-     add(X,ground-.105*depth-.01,Z,143,117,76,(1-depth)*.65);
+     add(X,ground-(.139+.026*Math.cos(17*u-8*v))*depth-.01,Z,143,117,76,(1-depth*.87)*.65);
     }
    }
   }
@@ -115,7 +115,7 @@ function soilGeometry(source){
 function photoCloud(source,id,recordMonth){
  const {pts,dust}=soilGeometry(source);
  let layer,plantsKey='',lastProgress=-1;
- let key='',cursor=0,rgba,flora=[],month=-1;
+ let key='',cursor=0,rgba,terrainDepth,flora=[],month=-1;
  return (ctx,w,h,yaw,pitch,zoom,progress,time,value,gather=0,light=false,age=0)=>{
   const m=Math.min(11,Math.floor(value));
   const phase=Math.floor(value*8)/8;
@@ -123,10 +123,11 @@ function photoCloud(source,id,recordMonth){
   const elapsedMonths=(m-planting(id,m).month+12)%12;
   const stage=elapsedMonths?elapsedMonths*2.65:age?1.2:0;
   const woodland=planting(id,recordMonth??m).plant==='Woodland strawberry';
-  const growth=woodland?1:m===11?1:Math.min(1,stage/({ '02':3.4,'03':5.2,'04':4.4 }[planting(id,m).form]));
+  const wild=!woodland&&planting(id,m).form==='02';
+  const growth=woodland||wild?1:m===11?1:Math.min(1,stage/({ '02':3.4,'03':5.2,'04':4.4 }[planting(id,m).form]));
   const state=[w,h,yaw,pitch,zoom,phase,stage].join();
-  if(month!==m||(!flora.length&&growth>0)){month=m;flora=woodland?woodlandPatch(m):growth?fieldFlora(id,m):[];}
-  if(state!==key){key=state;cursor=0;rgba=ctx.createImageData(w,h);}
+  if(month!==m||(!flora.length&&growth>0)){month=m;flora=woodland||wild?woodlandPatch(m,wild):growth?fieldFlora(id,m):[];}
+  if(state!==key){key=state;cursor=0;rgba=ctx.createImageData(w,h);terrainDepth=new Float32Array(w*h);}
   const buf=rgba.data,ang=yaw,tilt=pitch;
   const ca=Math.cos(ang),sa=Math.sin(ang),ct=Math.cos(tilt),st=Math.sin(tilt);
   const sw=Math.min(w*.78,h*.78)*zoom,sh=sw;
@@ -141,6 +142,7 @@ function photoCloud(source,id,recordMonth){
    for(let j=0;j<4;j++){
     const k=off+4*(j&1)+(j>>1)*w*4;
     const weight=(j&1?fx:1-fx)*(j&2?fy:1-fy)*2.1;
+    if(weight>.28&&p>terrainDepth[k>>2])terrainDepth[k>>2]=p;
     for(let ch=0;ch<3;ch++)buf[k+ch]+=pts[i+3+ch]*weight*(1-buf[k+ch]/255);
     buf[k+3]=255;
    }
@@ -157,14 +159,16 @@ function photoCloud(source,id,recordMonth){
    plantsKey=state;lastProgress=progress;
    const pixels=ctx.createImageData(w,h),out=pixels.data;out.set(buf);
    // Compress bright overlapping soil samples before compositing flowers.
-   if(id==='02'){
+   {
     for(let i=0;i<out.length;i+=4){
      if(!out[i+3])continue;
      const lum=(out[i]+2*out[i+1]+out[i+2])/4;
-     const k=1/(1+.0052*lum);
+     const k=1/(1+.0047*lum);
      out[i]*=k*1.14;out[i+1]*=k;out[i+2]*=k*.78;
     }
    }
+   // Keep the nearest leaf or petal at every pixel, independent of draw order.
+   const front=terrainDepth.slice();
    for(let i=0;i<flora.length;i++){
     const [X,Y,Z,r,g,b,size]=flora[i];
     if(growth<.38)break;
@@ -178,8 +182,11 @@ function photoCloud(source,id,recordMonth){
     const at=((x|0)+(y|0)*w)*4;
     for(let j=0;j<width;j++)for(let q=0;q<width;q++){
      const ix=at+4*(j+q*w);
-     const l=.28*r+.55*g+.17*b,sat=flower?.65:.56;
-     out[ix]=l+(r-l)*sat;out[ix+1]=l+(g-l)*sat;out[ix+2]=l+(b-l)*sat;out[ix+3]=224;
+     if(front[ix>>2]>k)continue;
+     front[ix>>2]=k;
+     const shade=Math.min(1.09,.79+.61*Y+.92*(k-1));
+     const l=.28*r+.55*g+.17*b,sat=flower?.82:.7;
+     out[ix]=(l+(r-l)*sat)*shade;out[ix+1]=(l+(g-l)*sat)*shade;out[ix+2]=(l+(b-l)*sat)*shade;out[ix+3]=246;
     }
    }
    layer=pixels;
